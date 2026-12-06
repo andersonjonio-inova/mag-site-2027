@@ -1,0 +1,58 @@
+/* The rising line belongs to the MAG preparation story, never to a fake score. */
+.mag-reading-line { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--yellow); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+.mag-hero-promise { display: block; max-width: 40ch; margin-top: 8px; color: #c1eafb; font-size: 13px; line-height: 1.6; }
+.mag-purpose { padding-block: var(--section-space); background: var(--white); }
+.mag-purpose-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); align-items: center; gap: 80px; }
+.mag-purpose-context { margin: 0 0 20px; color: var(--blue); font-size: 14px; font-weight: 600; }
+.mag-purpose-copy h2 { max-width: 18ch; margin: 0 0 24px; color: var(--blue-deep); font: 600 clamp(44px,4.6vw,62px)/1.02 var(--font-display); letter-spacing: -.015em; }
+.mag-purpose-intro { max-width: 48ch; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.7; }
+.mag-purpose-values { margin: 32px 0; }
+.mag-purpose-values > div { display: grid; grid-template-columns: minmax(0,.58fr) minmax(0,1fr); gap: 20px; padding-block: 18px; border-top: 1px solid var(--line); }
+.mag-purpose-values dt { color: var(--blue-deep); font-size: 16px; font-weight: 700; }
+.mag-purpose-values dd { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.mag-growth-board { position: relative; min-width: 0; min-height: 460px; padding: 48px 40px 132px; overflow: hidden; border-radius: var(--radius-surface); background: var(--blue-deep); color: var(--white); }
+.mag-growth-statement { position: relative; z-index: 1; margin: 0; text-wrap: initial; }
+.mag-growth-prefix { display: block; margin: 0 0 32px; color: #c1eafb; font-size: 20px; font-weight: 500; }
+.mag-growth-word { position: relative; top: -.02em; display: block; min-height: clamp(64px,10.56vw,152px); color: var(--white); font: 800 clamp(64px,9.5vw,152px)/.8 var(--font-display); letter-spacing: -.035em; }
+.mag-display-ready .mag-growth-word { font-size: clamp(80px,13.2vw,190px); }
+.mag-growth-suffix { display: block; margin-top: 18px; color: var(--yellow); font: 600 clamp(54px,5.4vw,78px)/1 var(--font-display); letter-spacing: -.015em; }
+.mag-growth-caption { position: relative; z-index: 1; max-width: 28ch; margin: 28px 0 0; color: #c1eafb; font-size: 14px; line-height: 1.6; }
+.mag-growth-track { position: absolute; right: -36px; bottom: 20px; left: 40px; height: 100px; color: var(--cyan); transform-origin: left bottom; }
+.mag-growth-track svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mag-direction-link > span { display: inline-block; }
+.mag-footer-motto { display: block; margin-bottom: 8px; color: var(--blue-deep); font-size: 14px; font-weight: 600; line-height: 1.6; }
+.footer-main p > span { display: block; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .mag-direction-link > span { transition: transform 180ms var(--ease); }
+ .mag-direction-link:hover > span,.mag-direction-link:focus-visible > span { transform: translate(3px,-3px); }
+}
+@media(max-width:1100px) {
+ .mag-purpose-layout { gap: 40px; }
+ .mag-purpose-values > div { grid-template-columns: minmax(0,1fr); gap: 8px; }
+ .mag-growth-board { padding-inline: 32px; }
+ .mag-growth-suffix { font-size: 60px; }
+}
+@media(max-width:760px) {
+ .mag-purpose-layout { grid-template-columns: minmax(0,1fr); gap: 40px; }
+ .mag-purpose-copy h2 { font-size: clamp(40px,10.5vw,52px); }
+ .mag-purpose-intro { font-size: 16px; }
+ .mag-purpose-values { margin-block: 28px; }
+ .mag-purpose-values > div { grid-template-columns: minmax(0,.58fr) minmax(0,1fr); gap: 16px; }
+ .mag-purpose-values dt { font-size: 15px; }
+ .mag-purpose-values dd { font-size: 14px; }
+ .mag-growth-board { min-height: 420px; padding: 32px 28px 120px; }
+ .mag-growth-prefix { margin-bottom: 28px; font-size: 18px; }
+ .mag-growth-suffix { font-size: clamp(50px,14vw,64px); }
+ .mag-growth-track { left: 28px; bottom: 16px; }
+ .mag-hero-promise { max-width: 38ch; font-size: 12px; }
+}
+@media(max-width:380px) {
+ .mag-purpose-values > div { grid-template-columns: minmax(0,1fr); gap: 8px; }
+ .mag-growth-board { padding-inline: 24px; }
+ .mag-growth-track { left: 24px; }
+}
+@supports (container-type:inline-size) {
+ .mag-growth-board { container-type: inline-size; }
+ .mag-growth-word { min-height: clamp(64px,32cqw,152px); font-size: clamp(64px,28cqw,152px); }
+ .mag-display-ready .mag-growth-word { font-size: clamp(80px,40cqw,190px); }
+}

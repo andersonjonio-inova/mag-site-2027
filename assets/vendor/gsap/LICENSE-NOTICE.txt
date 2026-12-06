@@ -1,0 +1,9 @@
+GSAP, ScrollTrigger, SplitText and Flip 3.15.1
+Copyright 2026, GreenSock. All rights reserved.
+
+Distributed under the Standard "No Charge" GSAP License:
+https://gsap.com/community/standard-license/
+
+The license and copyright banners in the original JavaScript files are preserved.
+UPSTREAM-README.md is copied from the pinned upstream npm package.
+This notice is not a replacement for the upstream license terms.

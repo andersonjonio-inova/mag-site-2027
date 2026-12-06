@@ -1,0 +1,552 @@
+/* ==========================================================================
+   portal-v2.css — pele V2 do portal MAG (cores, fontes, curvas, componentes)
+   --------------------------------------------------------------------------
+   Vem depois de todos os outros CSS. Não altera styles.css (dono: Codex):
+   tudo vive no escopo .mag-2027 (portal) e .program-page (10 páginas de curso).
+   Referência: docs/v2/DIRECAO-VISUAL-V2.md. Movimento: só transform e opacity.
+
+   Fontes (decisão do responsável em 06/12/2026): Poppins é a fonte principal,
+   em títulos, texto e números; Noto Serif itálica fica para as frases de coração,
+   como no folder ("Preparatório para a vida e para os Colégios Militares.").
+   As variáveis --font-body e --font-display de styles.css são sobrepostas aqui
+   (:root), sem editar styles.css nem o DESIGN.md.
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+:root {
+  --font-body: "Poppins", system-ui, "Segoe UI", sans-serif;
+  --font-display: "Poppins", system-ui, "Segoe UI", sans-serif;
+}
+.mag-2027,
+.program-page {
+  --font-head: "Poppins", system-ui, "Segoe UI", sans-serif;
+  --font-accent: "Noto Serif", Georgia, serif;
+
+  /* Paleta de apoio dos impressos 2027 (hex estimados da foto: confirmar com a arte) */
+  --lime: #a8d43a;
+  --green: #23803a;
+  --green-tint: #eaf6ec;
+  --coral: #d93a2b;
+  --coral-tint: #fdeee8;
+  --purple: #4f2d8c;
+  --purple-tint: #efeaf8;
+  --magenta: #d6006f;
+
+  --radius-card: 24px;
+  --radius-pill: 999px;
+}
+
+/* Formas reutilizadas (SVG em data URI: decorativas, sem texto) */
+.mag-2027,
+.program-page {
+  --svg-swoosh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4 14C80 4 200 3 296 10' fill='none' stroke='%23000' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E");
+  --svg-swoosh-lime: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4 14C80 4 200 3 296 10' fill='none' stroke='%23a8d43a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E");
+  --svg-corner-lime: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c4e35a'/%3E%3Cstop offset='1' stop-color='%2323803a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M400 0H118C150 118 262 214 400 244Z'/%3E%3Cpath fill='none' stroke='%2308a8df' stroke-width='3' d='M78 0C116 150 260 262 400 286'/%3E%3C/svg%3E");
+  --svg-corner-navy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cpath fill='%23041d46' d='M0 300V96C96 134 222 206 304 300Z'/%3E%3Cpath fill='none' stroke='%23d6006f' stroke-width='3' d='M0 62C112 102 252 192 344 300'/%3E%3Cpath fill='none' stroke='%23d6006f' stroke-width='1.6' d='M0 36C122 80 282 170 374 300'/%3E%3C/svg%3E");
+  --svg-corner-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cpath fill='none' stroke='%23d6006f' stroke-width='3' d='M400 40C290 60 170 140 96 300'/%3E%3Cpath fill='none' stroke='%23a8d43a' stroke-width='3' d='M400 82C300 100 200 170 140 300'/%3E%3Cpath fill='none' stroke='%2308a8df' stroke-width='1.6' d='M400 12C276 30 140 120 56 300'/%3E%3C/svg%3E");
+}
+
+/* 2. Tipografia ------------------------------------------------------------ */
+/* :not(#pt-v2) eleva a especificidade acima das regras por classe dos outros
+   CSS, sem !important. Exceções pontuais repetem o mesmo truque. */
+:is(.mag-2027, .program-page) :is(h1, h2, h3, h4):not(#pt-v2) {
+  font-family: var(--font-head);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+:is(.mag-2027, .program-page) h1:not(#pt-v2) { font-weight: 700; font-size: clamp(32px, 4.2vw, 56px); line-height: 1.07; }
+:is(.mag-2027, .program-page) h2:not(#pt-v2) { font-weight: 700; font-size: clamp(27px, 3.1vw, 42px); line-height: 1.12; }
+:is(.mag-2027, .program-page) h3:not(#pt-v2) { font-weight: 700; font-size: clamp(20px, 1.7vw, 25px); line-height: 1.2; letter-spacing: -0.01em; }
+:is(.mag-2027, .program-page) h4:not(#pt-v2) { font-weight: 700; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.25; letter-spacing: -0.01em; }
+
+/* Títulos de destaque um pouco maiores */
+:is(.mag-2027, .program-page) :is(.pt-hero, .campaign-slide, .hero, .publication-copy) h1:not(#pt-v2) { font-size: clamp(34px, 3.9vw, 54px); }
+.mag-2027 .mag-final h2:not(#pt-v2),
+.mag-2027 .pt-trilha-head h2:not(#pt-v2) { font-size: clamp(30px, 3.8vw, 52px); line-height: 1.08; }
+
+/* Sobretítulos: pílula discreta, como as etiquetas dos impressos */
+.mag-2027 .pt-eyebrow,
+.mag-2027 .pt-kicker {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+.mag-2027 .pt-eyebrow { color: var(--blue-deep); background: var(--cyan-pale); }
+.mag-2027 .pt-section--deep .pt-eyebrow { color: var(--blue-night); background: var(--lime); }
+
+/* Selo da marca: "SEUS FILHOS ACIMA DA MÉDIA!" */
+.pt-selo {
+  margin: 0;
+  font: italic 800 clamp(22px, 3vw, 40px)/1.05 var(--font-head);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--blue-deep);
+}
+.pt-selo--light { color: #fff; }
+
+/* Frase de coração: serifada, itálica, calma. No máximo uma por tela. */
+.pt-heart {
+  margin: 0;
+  max-width: 30ch;
+  font: italic 400 clamp(20px, 2.2vw, 30px)/1.4 var(--font-accent);
+  color: var(--blue-deep);
+}
+.pt-heart--light { color: #fff; }
+.pt-heart--sm { margin-top: 14px; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.5; color: var(--blue); }
+
+/* 3. Sublinhado curvo ------------------------------------------------------ */
+/* Uso: <span class="pt-swoosh">palavra</span>. Desenha-se com a rolagem
+   (portal-2027.js adiciona .is-drawn); sem JS ou com movimento reduzido,
+   aparece pronto. */
+.pt-swoosh { position: relative; display: inline-block; z-index: 0; }
+.pt-swoosh::after {
+  content: "";
+  position: absolute; z-index: -1;
+  left: -3%; right: -3%; bottom: -0.16em; height: 0.3em;
+  background: var(--swoosh, var(--lime));
+  -webkit-mask: var(--svg-swoosh) center / 100% 100% no-repeat;
+          mask: var(--svg-swoosh) center / 100% 100% no-repeat;
+  transform-origin: 0 50%;
+}
+.pt-swoosh--yellow { --swoosh: var(--yellow); }
+.pt-swoosh--cyan { --swoosh: var(--cyan); }
+@media (prefers-reduced-motion: no-preference) {
+  .pt-js .pt-swoosh::after { transform: scaleX(0); transition: transform 0.7s cubic-bezier(.65, 0, .35, 1) 0.25s; }
+  .pt-js .pt-swoosh.is-drawn::after { transform: none; }
+}
+
+/* 4. Botões e cartões mais redondos --------------------------------------- */
+:is(.mag-2027, .program-page) .button { border-radius: var(--radius-pill); }
+.mag-2027 :is(.pt-journey, .pt-eligible a, .pt-paths a, .pt-grades li, .pt-contacts li, .pt-tiers, .pt-method li),
+.mag-2027 .pt-finder { border-radius: var(--radius-card); }
+.mag-2027 :is(.pt-hero-media img, .pt-history-art img, .pt-video video) { border-radius: var(--radius-card); }
+
+/* 5. Páginas internas: abertura clara, com curvas dos impressos ------------ */
+.mag-2027 .pt-hero {
+  color: var(--ink);
+  background: var(--white);
+  isolation: isolate;
+}
+.mag-2027 .pt-hero::before,
+.mag-2027 .pt-hero::after {
+  content: "";
+  position: absolute; z-index: -1; pointer-events: none;
+  aspect-ratio: 4 / 3;
+  background: center / contain no-repeat;
+}
+.mag-2027 .pt-hero::before { top: 0; right: 0; width: clamp(180px, 30vw, 460px); background-image: var(--svg-corner-lime); }
+.mag-2027 .pt-hero::after { bottom: 0; left: 0; width: clamp(120px, 14vw, 220px); background-image: var(--svg-corner-navy); opacity: 0.9; }
+/* A curva inferior só aparece quando há margem lateral livre ao lado do texto. */
+@media (max-width: 1439px) and (min-width: 761px) { .mag-2027 .pt-hero::after { display: none; } }
+.mag-2027 .pt-hero h1 { color: var(--blue-deep); }
+.mag-2027 .pt-hero h1 em {
+  color: var(--blue);
+  font-style: normal;
+  padding-bottom: 0.08em;
+  background: var(--svg-swoosh-lime) left bottom / 100% 0.28em no-repeat;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+}
+.mag-2027 .pt-kicker { color: var(--blue-deep); background: var(--cyan-pale); }
+.mag-2027 .pt-hero-lead { color: var(--ink); }
+.mag-2027 .pt-crumbs { color: var(--muted); }
+.mag-2027 .pt-crumbs li + li::before { color: var(--line); }
+.mag-2027 .pt-crumbs a { color: var(--blue); }
+.mag-2027 .pt-hero .pt-link-light { color: var(--blue-deep); }
+.mag-2027 .pt-hero-media figcaption,
+.mag-2027 .pt-hero-media figcaption a { color: var(--muted); }
+.mag-2027 .pt-facts { border-top-color: var(--line); }
+.mag-2027 .pt-facts dt { color: var(--blue); }
+.mag-2027 .pt-facts dd { color: var(--muted); }
+.mag-2027 .pt-hero .button-outline,
+.mag-2027 .pt-hero .button-ghost { color: var(--blue-deep); border-color: var(--blue-deep); }
+/* No celular as curvas ficam menores para não disputar com o texto */
+@media (max-width: 760px) {
+  .mag-2027 .pt-hero::before { width: 44vw; opacity: 0.85; }
+  .mag-2027 .pt-hero::after { width: 30vw; opacity: 0.6; }
+}
+
+/* 6. Faixas escuras viram painéis arredondados ----------------------------- */
+.mag-2027 .pt-section--deep {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin-inline: clamp(0px, 1.6vw, 24px);
+  border-radius: clamp(20px, 3.2vw, 48px);
+}
+.mag-2027 .pt-section--deep::after {
+  content: "";
+  position: absolute; z-index: -1; top: 0; right: 0; pointer-events: none;
+  width: clamp(160px, 26vw, 380px); aspect-ratio: 4 / 3;
+  background: var(--svg-corner-lines) center / contain no-repeat;
+  opacity: 0.55;
+}
+
+/* Chamada final: mesmo painel, com as duas curvas */
+.mag-2027 .mag-final {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin: clamp(0px, 1.6vw, 24px);
+  border-radius: clamp(20px, 3.2vw, 48px);
+}
+.mag-2027 .mag-final::before,
+.mag-2027 .mag-final::after {
+  content: "";
+  position: absolute; z-index: -1; pointer-events: none;
+  aspect-ratio: 4 / 3;
+  background: center / contain no-repeat;
+}
+.mag-2027 .mag-final::before { top: 0; right: 0; width: clamp(160px, 24vw, 360px); background-image: var(--svg-corner-lime); opacity: 0.9; }
+.mag-2027 .mag-final::after { bottom: 0; left: 0; width: clamp(110px, 13vw, 190px); background-image: var(--svg-corner-lines); transform: rotate(180deg); opacity: 0.5; }
+
+/* 7. Cartões de etapa (Rota Turbo) com o verbo em pílula ------------------- */
+.mag-2027 .pt-step-role {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  color: var(--blue-night);
+  background: var(--yellow);
+  font: italic 800 14px/1.3 var(--font-head);
+  letter-spacing: 0.04em;
+}
+
+/* 8. Períodos do Colégio (cores do impresso) ------------------------------- */
+.pt-periods { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.pt-period {
+  --c: var(--coral); --t: var(--coral-tint);
+  display: flex; flex-direction: column; gap: 10px;
+  border-radius: var(--radius-card); background: var(--t);
+  border-top: 8px solid var(--c); padding: 26px 24px;
+}
+.pt-period--meal { --c: var(--purple); --t: var(--purple-tint); }
+.pt-period--full { --c: var(--green); --t: var(--green-tint); }
+.pt-period h3:not(#pt-v2) { margin: 0; color: var(--ink); }
+.pt-period-tag {
+  align-self: flex-start; padding: 4px 12px; border-radius: var(--radius-pill);
+  background: var(--c); color: #fff; font-size: 14px; font-weight: 700;
+}
+.pt-period dl { margin: 0; display: grid; gap: 8px; }
+.pt-period dt { font-weight: 700; color: var(--ink); font-size: 15px; }
+.pt-period dd { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.pt-period p { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.55; }
+
+/* Convênios: lista em pílulas */
+.pt-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pt-pills li { padding: 8px 16px; border-radius: var(--radius-pill); color: var(--blue-deep); background: var(--cyan-pale); font-size: 15px; font-weight: 700; }
+
+/* Aviso de dado a confirmar (só na proposta) */
+.pt-pending { display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 8px; color: #5b3a00; background: #fff3cd; font-size: 14px; font-weight: 700; }
+
+/* 9. Galeria com rolagem lateral (0 KB de JS) ------------------------------ */
+.pt-gallery {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 380px);
+  gap: 16px; margin: 0; padding: 4px 4px 16px; list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 4px;
+  scrollbar-width: thin; scrollbar-color: var(--blue) var(--line);
+}
+.pt-gallery:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: var(--radius-card); }
+.pt-gallery figure { margin: 0; scroll-snap-align: start; overflow: hidden; border-radius: var(--radius-card); background: var(--white); border: 1px solid var(--line); }
+.pt-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.pt-gallery figcaption { padding: 12px 16px; color: var(--ink); font-size: 15px; line-height: 1.45; }
+.pt-gallery-note { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+
+/* 10. Faixa de conquistas -------------------------------------------------- */
+.pt-band { overflow: clip; padding: 16px 0; background: var(--yellow); color: var(--blue-night); }
+.pt-band ul {
+  display: flex; align-items: center; gap: 18px 40px; margin: 0; padding: 0 24px; list-style: none;
+  width: max-content; font: 800 clamp(17px, 1.8vw, 24px)/1.1 var(--font-head); white-space: nowrap;
+}
+.pt-band li { display: flex; align-items: center; gap: 40px; }
+.pt-band li + li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--blue-deep); }
+.pt-band li:has(+ li)::after { content: none; }
+.pt-band strong { font-family: var(--font-display); font-size: 1.35em; font-weight: 700; letter-spacing: 0; }
+@media (prefers-reduced-motion: reduce), (max-width: 860px) {
+  .pt-band ul { width: auto; flex-wrap: wrap; justify-content: center; white-space: normal; }
+  .pt-band li { gap: 14px; }
+}
+
+/* 11. Barra fixa de chamada no celular ------------------------------------- */
+.pt-dock {
+  position: fixed; inset: auto 0 0 0; z-index: 60; display: none; gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.97); border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 18px rgba(4, 29, 70, 0.08);
+  transform: translateY(110%); transition: transform 0.28s var(--ease);
+}
+.pt-dock .button { flex: 1 1 0; justify-content: center; min-height: 48px; padding-inline: 12px; gap: 6px; font-size: 14px; white-space: nowrap; }
+.pt-dock.is-on { transform: none; }
+@media (max-width: 860px) { .pt-js .pt-dock { display: flex; } }
+@media (prefers-reduced-motion: reduce) { .pt-dock { transition: none; } }
+
+/* 12. Vídeo inline nas páginas internas ------------------------------------ */
+.pt-reel { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.pt-reel .pt-video { max-width: 320px; justify-self: center; }
+@media (max-width: 860px) { .pt-reel { grid-template-columns: minmax(0, 1fr); } .pt-reel .pt-video { justify-self: start; } }
+
+/* 13. Pilares do método ---------------------------------------------------- */
+.pt-pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
+.pt-pillars li { padding: 24px; border-radius: var(--radius-card); background: var(--white); border: 1px solid var(--line); }
+.pt-pillars li:nth-child(1) { border-top: 6px solid var(--cyan); }
+.pt-pillars li:nth-child(2) { border-top: 6px solid var(--yellow); }
+.pt-pillars li:nth-child(3) { border-top: 6px solid var(--lime); }
+.pt-pillars li:nth-child(4) { border-top: 6px solid var(--magenta); }
+.pt-pillars h3:not(#pt-v2) { margin: 0 0 8px; color: var(--blue-deep); font-size: 19px; }
+.pt-pillars p { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.55; }
+.pt-section--deep .pt-pillars li { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.16); }
+.pt-section--deep .pt-pillars h3:not(#pt-v2) { color: var(--white); }
+.pt-section--deep .pt-pillars p { color: #dce8f6; }
+@media (max-width: 1000px) { .pt-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pt-pillars { grid-template-columns: minmax(0, 1fr); } }
+
+/* 14. Cartões sobem levemente ao passar o mouse ---------------------------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mag-2027 :is(.pt-eligible a, .pt-paths a):hover { transform: translateY(-4px); }
+  .pt-pillars li, .pt-period { transition: transform var(--duration) var(--ease); }
+  .pt-pillars li:hover, .pt-period:hover { transform: translateY(-4px); }
+}
+
+/* 15. Transição suave entre páginas (nativa, 0 KB) ------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+/* 16. Ajustes de encaixe apontados na revisão da Fase 1 --------------------- */
+/* A frase oficial dentro do cartão de etapa vence .pt-step p (0,2,1). */
+.mag-2027 .pt-step p.pt-heart--sm:not(#pt-v2) { margin: 14px 0 0; color: var(--blue); font: italic 400 clamp(15px, 1.2vw, 17px)/1.5 var(--font-accent); }
+/* O slogan oficial no Colégio e na Home é a "frase de coração" da página. */
+.mag-2027 h2.pt-heart:not(#pt-v2) { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: 0; }
+
+/* Título ao lado do número grande da bolsa: coluna estreita, título menor */
+.mag-2027 .pt-offer h2:not(#pt-v2) { font-size: clamp(26px, 2.5vw, 34px); margin-bottom: 20px; }
+/* Alternativa da Fênix no cartão de etapa */
+.mag-2027 .pt-step-alt strong { font: 700 17px/1.25 var(--font-head); letter-spacing: -0.01em; margin-bottom: 4px; }
+/* Faixas escuras da Home viram painéis arredondados, como nas páginas internas */
+.mag-2027 :is(.mag-reputation, .mag-scholarship) {
+  margin-inline: clamp(0px, 1.6vw, 24px);
+  border-radius: clamp(20px, 3.2vw, 48px);
+  overflow: clip;
+}
+/* Linha do dia do Colégio dentro da abertura clara */
+.mag-2027 .pt-hero .pt-day div { border-bottom-color: var(--line); }
+.mag-2027 .pt-hero .pt-day div::before { border-color: var(--white); }
+.mag-2027 .pt-hero .pt-day dt { color: var(--blue-deep); }
+.mag-2027 .pt-hero .pt-day dd { color: var(--muted); }
+/* Link do portal dentro do painel azul de #bolsas (contraste 1,8 → branco) */
+.mag-2027 .mag-scholarship .pt-link { color: var(--white); }
+
+/* 17. Peças do movimento e do seletor (portal-2027.js) ---------------------- */
+/* Marcador que percorre a Rota Turbo no computador */
+.pt-marker {
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none;
+  width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border: 4px solid var(--blue-deep); border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 6px rgba(255, 197, 51, 0.35);
+}
+/* Parada indicada pelo seletor */
+.mag-2027 .pt-step.is-match { isolation: isolate; }
+.mag-2027 .pt-step.is-match .pt-node { border-color: var(--blue-deep); background: var(--yellow); transform: scale(1.25); }
+.mag-2027 .pt-step.is-match h3:not(#pt-v2) { color: var(--blue); }
+.mag-2027 .pt-step.is-match::before {
+  content: ""; position: absolute; inset: calc((var(--pt-last, 5) - var(--i)) * var(--pt-rise) + 22px) 4px -8px 2px;
+  z-index: -1; border-radius: 18px; background: var(--cyan-pale);
+}
+@media (max-width: 860px) { .mag-2027 .pt-step.is-match::before { inset: -10px -10px -4px -12px; } }
+/* Selo da turma na resposta do seletor */
+.pt-result-badge { display: block; width: 168px; height: auto; margin: 0 0 10px -6px; }
+/* Destaque deslizante dos objetivos (Flip) */
+/* .pt-chip > .pt-chip-glow vence .pt-chip span (portal-2027.css), que daria padding, borda e lugar no fluxo ao destaque */
+.pt-chip > .pt-chip-glow { position: absolute; inset: 0; z-index: 0; min-height: 0; padding: 0; border: 0; border-radius: 999px; background: var(--yellow); pointer-events: none; }
+.pt-chip span:not(.pt-chip-glow) { position: relative; z-index: 1; }
+.pt-chips.has-glow .pt-chip input:checked + span { background: transparent; border-color: var(--yellow); }
+/* Espaço para a barra fixa do celular não cobrir o rodapé */
+@media (max-width: 860px) { .pt-js body { padding-bottom: 76px; } }
+@media (max-width: 480px) { .pt-dock .button { white-space: normal; font-size: 13px; line-height: 1.2; padding-inline: 8px; text-align: center; } }
+
+/* 18. Blocos da Fase 3 (fotos, vídeos, períodos, convênios) ---------------- */
+/* Vídeo em seção clara: a legenda de portal-2027.css (#b9cde3) só serve no escuro */
+.mag-2027 .pt-video figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+.mag-2027 .pt-section:not(.pt-section--deep) .pt-video figcaption { color: var(--muted); }
+.mag-2027 .pt-section:not(.pt-section--deep) .pt-video figcaption a { color: var(--blue); font-weight: 700; }
+/* Texto ao lado do vídeo */
+.mag-2027 .pt-reel-copy h3:not(#pt-v2) { margin: 0 0 12px; color: var(--blue-deep); }
+.mag-2027 .pt-reel-copy p { max-width: 46ch; margin: 0; color: var(--ink); font-size: 17px; line-height: 1.65; }
+.mag-2027 .pt-section--deep .pt-reel-copy h3:not(#pt-v2) { color: var(--white); }
+.mag-2027 .pt-section--deep .pt-reel-copy p { color: #dce8f6; }
+.mag-2027 .pt-reel h2 + p { max-width: 46ch; margin: 20px 0 24px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+.mag-2027 .pt-reel + .pt-paths { margin-top: clamp(40px, 5vw, 64px); }
+/* Turbos: sanfonados vindos da Home, com largura de leitura */
+.mag-2027 #mais-sobre-o-metodo .mag-method-details { max-width: 800px; }
+/* Colégio: respiro depois das listas; cartões das séries em branco sobre o fundo claro */
+.mag-2027 :is(.pt-periods, .pt-pills) + p { margin: 24px 0 0; }
+.mag-2027 .pt-pills + p { max-width: 62ch; color: var(--ink); font-size: 17px; line-height: 1.6; }
+.mag-2027 .pt-pills + p + .pt-source { margin: 12px 0 0; }
+.mag-2027 .pt-section:not(.pt-section--white) .pt-grades li { background: var(--white); }
+/* Home #trilha: foto do corredor na coluna do texto */
+.mag-2027 .pt-trilha-photo { max-width: 420px; margin: 32px 0 0; }
+.mag-2027 .pt-trilha-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-card); }
+.mag-2027 .pt-trilha-photo figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.45; }
+@media (max-width: 1000px) {
+  .mag-2027 .pt-trilha-photo { max-width: 520px; margin-top: 24px; }
+  .mag-2027 .pt-trilha-photo img { aspect-ratio: 4 / 3; object-position: 50% 25%; }
+}
+/* Home #metodo: pilares, fonte e botão */
+.mag-2027 .mag-method .pt-pillars { margin-top: 48px; }
+.mag-2027 .mag-method .pt-source { max-width: 80ch; margin: 24px 0 0; }
+.mag-2027 .mag-method .pt-actions { margin-top: 20px; }
+.mag-2027 .mag-method .pt-actions .button { white-space: normal; }
+/* Home #valores: o slogan oficial como frase de coração */
+.mag-2027 .mag-purpose-copy h2.pt-heart:not(#pt-v2) { max-width: 22ch; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.28; }
+/* Home #proximo-nivel: Curso Seleção compacto */
+.mag-2027 .selection-section .selection-brand { min-height: 0; padding: 28px; }
+.mag-2027 .selection-copy h2:not(#pt-v2) { margin-bottom: 16px; }
+/* Home #unidades: "Conheça a nossa estrutura" */
+.mag-2027 .pt-structure { margin-top: clamp(48px, 6vw, 72px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line); }
+.mag-2027 .pt-structure h3:not(#pt-v2) { margin: 0 0 10px; color: var(--blue-deep); font-size: clamp(26px, 2.6vw, 36px); }
+.mag-2027 .pt-structure > p:not(.pt-gallery-note) { max-width: 60ch; margin: 0 0 24px; color: var(--muted); font-size: 17px; line-height: 1.6; }
+.mag-2027 .pt-structure .pt-gallery-note a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+/* Chamada final: o selo vence .mag-final > .container > p:not(.eyebrow) e .final-cta p:not(.eyebrow) */
+.mag-2027 .mag-final > .container > p.pt-selo:not(#pt-v2) { max-width: none; margin: 0 0 20px; color: var(--white); font: italic 800 clamp(22px, 3vw, 40px)/1.05 var(--font-head); letter-spacing: -0.01em; }
+/* Cabeçalho no celular estreito: a marca ocupa só a largura da imagem (120px) e o botão
+   de bolsas fica mais justo, para o menu não cair para a segunda linha em 320 a 360px */
+@media (max-width: 760px) { .mag-2027 .nav-wrap .brand { flex-basis: auto; } }
+@media (max-width: 380px) {
+  .mag-2027 .nav-wrap { gap: 8px; }
+  .mag-2027 .nav-wrap .brand img { width: 112px; }
+  .mag-2027 .nav-wrap .header-bolsas { padding-inline: 10px; font-size: 13px; }
+}
+
+/* 19. Poppins como fonte principal (06/12/2026) ----------------------------- */
+/* course-detail.css fixa "Barlow Condensed" em números e rótulos das páginas de curso */
+.program-page :is(.program-hero-aside strong, .process-step > span):not(#pt-v2) { font-family: var(--font-display); letter-spacing: -0.01em; }
+/* Textos pequenos de landing-2027.css: 14px vira 15px para leitura confortável */
+.mag-2027 :is(.campaign-kicker, .mag-hero-signature, .mag-authority span, .mag-review-topic, .mag-google-review figcaption > span, .mag-review-source, .mag-method-note p.mag-source-note, .mag-unit-context, .mag-result-process, .mag-unit-footnote, .mag-proof-schools):not(#pt-v2) { font-size: 15px; }
+/* Escolas na Rota Turbo: um nome por linha */
+.pt-step-schools > span { display: block; }
+.pt-step-schools > span + span { margin-top: 2px; }
+.mag-2027 .pt-step-schools, .program-page .pt-step-schools { font: 600 15px/1.35 var(--font-body); letter-spacing: 0; }
+/* Placar no celular: nomes curtos no cabeçalho da tabela e só o número ao lado das barras (a legenda acima dá os nomes) */
+@media (max-width: 760px) { .pt-th-full, .pt-seg-name { display: none; } }
+@media (max-width: 760px) {
+  .pt-table-toggle { max-width: 100%; overflow-x: auto; }
+  .pt-table { font-size: 14px; }
+  .pt-table th, .pt-table td { padding: 8px 5px; }
+  .pt-table thead th { vertical-align: bottom; line-height: 1.25; }
+}
+/* Placar: o número grande e o texto quebram de linha em telas estreitas */
+@media (max-width: 480px) { .pt-score-total { flex-wrap: wrap; } .pt-score-total span { min-width: 0; } }
+/* Números gigantes: a Poppins é bem mais larga que a Barlow Condensed, então o "50%" da bolsa diminui */
+.mag-2027 .mag-scholarship-value > strong:not(#pt-v2) { font-size: clamp(110px, 11vw, 160px); letter-spacing: -0.03em; }
+@media (max-width: 760px) { .mag-2027 .mag-scholarship-value > strong:not(#pt-v2) { font-size: clamp(88px, 28vw, 120px); } }
+
+/* 20. Hero da Home (06/12/2026): slogan, linha da média, 136 e muro de conquistas */
+/* Estático (sem JS ou com movimento reduzido) é a versão completa. O portal-2027.js só
+   acrescenta a entrada (palavras sobem da linha da média, riscos, contador) e o muro em loop. */
+.mag-2027 .pt-home-hero {
+  position: relative; isolation: isolate; overflow: clip;
+  padding: clamp(40px, 6vw, 88px) 0 clamp(44px, 6vw, 84px);
+  color: var(--white);
+  background: radial-gradient(90% 80% at 92% 8%, rgba(8, 168, 223, 0.22), transparent 60%), linear-gradient(160deg, var(--blue-deep) 0%, var(--blue-night) 70%);
+}
+/* Fundo: "MAG" vazado (o logo oficial segue no cabeçalho) e os riscos de velocidade */
+.pt-hh-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.pt-hh-mark {
+  position: absolute; left: -0.05em; bottom: -0.2em;
+  color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, 0.08);
+  font: 800 clamp(180px, 31vw, 470px)/1 var(--font-head); letter-spacing: -0.05em;
+  white-space: nowrap; user-select: none;
+}
+@supports not (-webkit-text-stroke: 1px) { .pt-hh-mark { color: rgba(255, 255, 255, 0.04); } }
+.pt-hh-streak { position: absolute; height: 3px; border-radius: 3px; opacity: 0; transform-origin: 0 50%; will-change: transform, opacity; }
+.pt-hh-streak--1 { top: 20%; left: -4%; width: 66%; background: linear-gradient(90deg, transparent, var(--yellow) 45%, var(--yellow)); }
+.pt-hh-streak--2 { top: 47%; left: 24%; width: 78%; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan) 40%, var(--cyan)); }
+.pt-hh-streak--3 { top: 76%; left: 6%; width: 58%; background: linear-gradient(90deg, transparent, var(--yellow) 55%, rgba(255, 197, 51, 0.6)); }
+
+.pt-hh-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.pt-hh-copy { min-width: 0; }
+.pt-hh-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; color: var(--yellow); font: 700 clamp(16px, 1.3vw, 19px)/1.3 var(--font-head); }
+.pt-hh-eyebrow::before { content: ""; width: 28px; height: 3px; flex: none; border-radius: 3px; background: var(--yellow); }
+/* 8.4em: cabe "acima da média." (8.3em) e não cabe "Seus filhos acima" (8.55em), então o título quebra em "Seus filhos / acima da média." */
+.mag-2027 .pt-hh-title:not(#pt-v2) { max-width: 8.4em; margin: 0; color: var(--white); font-size: clamp(40px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -0.03em; }
+/* "acima" fica acima da linha: em amarelo e um pouco mais alto que as outras palavras */
+.pt-hh-acima { display: inline-block; color: var(--yellow); transform: translateY(-0.12em); }
+.pt-hh-line { display: flex; align-items: center; gap: 12px; max-width: 560px; margin: clamp(12px, 1.4vw, 18px) 0 clamp(20px, 2.4vw, 28px); }
+.pt-hh-rule { flex: 1; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.5); transform-origin: 0 50%; }
+.pt-hh-rule-label { color: rgba(255, 255, 255, 0.8); font: 600 14px/1 var(--font-head); letter-spacing: 0.14em; text-transform: uppercase; }
+.pt-hh-lead { max-width: 40ch; margin: 0; color: #dce8f6; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; text-wrap: pretty; }
+.pt-hh-count { display: flex; align-items: center; gap: 14px; margin: clamp(20px, 2.4vw, 28px) 0 0; }
+.pt-hh-count strong { min-width: 3ch; color: var(--yellow); font: 800 clamp(48px, 5vw, 72px)/0.9 var(--font-head); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.pt-hh-count > span { max-width: 15ch; color: var(--white); font: 600 16px/1.3 var(--font-head); }
+.pt-hh-tagline { margin: clamp(20px, 2.4vw, 28px) 0 14px; color: #b9cde3; font: italic 400 18px/1.4 var(--font-accent); }
+.pt-hh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.pt-hh-actions .button { white-space: normal; text-align: center; }
+.pt-hh-secondary {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+  border: 2px solid rgba(255, 255, 255, 0.75); border-radius: var(--radius-pill);
+  color: var(--white); font-weight: 700; text-decoration: none;
+}
+.pt-hh-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* Muro de conquistas: três colunas, artes 4:5. Parado, mostra as seis artes inteiras. */
+.pt-hh-wall { position: relative; min-width: 0; margin: 0; }
+.pt-hh-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.pt-hh-col { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pt-hh-tile { position: relative; overflow: hidden; border-radius: 16px; background: #0d3a75; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); }
+.pt-hh-tile img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+/* Em movimento: a janela tem a altura do muro parado e as bordas somem em degradê */
+.pt-hh-wall.is-moving .pt-hh-cols {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+}
+.pt-hh-wall.is-moving .pt-hh-col { will-change: transform; }
+.pt-hh-wall figcaption { margin-top: 14px; color: #b9cde3; font-size: 15px; line-height: 1.45; }
+.pt-hh-wall figcaption a { color: var(--white); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+/* Rótulo curto de cada arte (escola e resultado); as das provas objetivas dizem isso */
+.pt-hh-tag {
+  position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px);
+  padding: 4px 9px; border-radius: 10px; color: var(--white); background: rgba(4, 29, 70, 0.88);
+  font: 600 13px/1.25 var(--font-body); text-wrap: balance;
+}
+/* O botão fica sobre o canto do muro, fora do fluxo: aparecer com o JS não empurra nada */
+.pt-hh-pause {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  min-height: 44px; margin: 0; padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.7); border-radius: var(--radius-pill);
+  color: var(--white); background: rgba(4, 29, 70, 0.85); font: 600 15px/1 var(--font-body); cursor: pointer;
+}
+.pt-hh-pause:hover { background: var(--blue-night); }
+.pt-hh-pause[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .pt-hh-grid { grid-template-columns: minmax(0, 1fr); }
+  .pt-hh-wall { max-width: 540px; }
+}
+@media (max-width: 767px) {
+  .mag-2027 .pt-home-hero { padding: 32px 0 40px; }
+  .pt-hh-mark { bottom: auto; top: 30%; }
+  .pt-hh-cols, .pt-hh-col { gap: 8px; }
+  .pt-hh-tile { border-radius: 12px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+  .pt-hh-count strong { font-size: clamp(44px, 13vw, 56px); }
+  .pt-hh-tagline { font-size: 17px; }
+  .pt-hh-tag { left: 6px; bottom: 6px; max-width: calc(100% - 12px); padding: 3px 7px; font-size: 12px; }
+  .pt-hh-pause { top: 8px; right: 8px; min-height: 40px; padding: 0 14px; font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .pt-hh-actions { flex-direction: column; align-items: stretch; }
+  .pt-hh-actions > * { justify-content: center; }
+}
+@media (max-width: 380px) { .pt-hh-actions .button { padding-inline: 14px; font-size: 15px; } }
+/* Artes com cerca de 100 px no celular estreito: o rótulo cobriria a arte; a legenda traz as fontes */
+@media (max-width: 480px) { .pt-hh-tag { display: none; } }
+/* Contraste alto do Windows: o MAG vazado viraria letras sólidas atrás dos botões */
+@media (forced-colors: active) { .pt-hh-bg { display: none; } }
+
+/* Seletor de trilha: com Flip, o fundo do cartão é uma camada própria que acompanha a altura nova */
+.mag-2027 .pt-finder.has-card { isolation: isolate; background: transparent; }
+.pt-finder-card { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--blue-deep); pointer-events: none; }

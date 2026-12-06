@@ -1,0 +1,26 @@
+/* Calm navigation feedback and a dedicated, accessible viewing surface. */
+.nav-links > a[aria-current="location"] { color: var(--blue); text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+html.mag-video-open { overflow: hidden; scrollbar-gutter: stable; }
+.video-dialog { width: min(960px,calc(100% - 48px)); max-width: none; max-height: calc(100svh - 48px); padding: 0; border: 0; border-radius: var(--radius-surface); background: var(--white); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.video-dialog::backdrop { background: rgb(4 29 70 / .86); }
+.video-dialog-panel { padding: 28px; }
+.video-dialog-header { position: sticky; top: 0; z-index: 1; display: flex; align-items: start; justify-content: space-between; gap: 24px; padding-bottom: 20px; background: var(--white); }
+.video-dialog-context { margin: 0 0 8px; color: var(--blue); font-size: 14px; font-weight: 600; }
+.video-dialog h2 { margin: 0; color: var(--blue-deep); font: 600 clamp(28px,3vw,38px)/1.1 var(--font-display); }
+.video-dialog-close { display: inline-flex; align-items: center; justify-content: center; flex: none; gap: 12px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--blue); border-radius: var(--radius-control); background: var(--white); color: var(--blue-deep); font-size: 14px; font-weight: 600; }
+.video-dialog-close > span { font-size: 24px; line-height: 1; }
+.video-dialog-close:hover { background: var(--cyan-pale); }
+.video-dialog-player { display: grid; place-items: center; background: var(--blue-night); border-radius: var(--radius-control); overflow: hidden; }
+.video-dialog-player iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
+.video-dialog[data-platform="instagram"] { width: min(600px,calc(100% - 48px)); }
+.video-dialog[data-platform="instagram"] .video-dialog-player iframe { width: 100%; height: min(640px,65svh); aspect-ratio: auto; background: var(--white); }
+.video-dialog-summary { max-width: 70ch; margin: 20px 0 12px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.video-dialog-source { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.video-dialog-note { margin: 4px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+@media(max-width:760px) {
+  .video-dialog,.video-dialog[data-platform="instagram"] { width: calc(100% - 24px); max-height: calc(100svh - 24px); }
+  .video-dialog-panel { padding: 20px; }
+  .video-dialog-header { gap: 16px; flex-wrap: wrap; }
+  .video-dialog-close { margin-left: auto; }
+  .video-dialog-summary { font-size: 15px; }
+}
