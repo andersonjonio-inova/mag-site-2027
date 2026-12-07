@@ -24,6 +24,8 @@
     pas: base + 'aulas-e-pas/index.html#pas',
     apoio: base + 'cursos/apoio-escolar/index.html',
     prova: base + 'prova-de-bolsas/index.html',
+    // "Faça o seu agendamento!" leva direto ao calendário do site de agendamento (pedido de 06/12/2026).
+    agendamento: 'https://prova-agendada.mageducacional.com.br/#agendamento',
     selecao: base + 'curso-selecao/index.html'
   };
   const WHATSAPP = { an: '556133261922', ac: '556133833093' };
@@ -87,6 +89,13 @@
     return node;
   }
 
+  // Botão "Faça o seu agendamento!": abre o calendário do site de agendamento em nova aba.
+  function agendaLink() {
+    const link = el('a', { class: 'button button-primary', href: ROUTES.agendamento, target: '_blank', rel: 'noopener noreferrer' }, 'Faça o seu agendamento! ');
+    link.append(el('span', { class: 'sr-only' }, '(site de agendamento da Prova de Bolsas, nova aba)'), el('span', { 'aria-hidden': 'true' }, '↗'));
+    return link;
+  }
+
   const finder = document.querySelector('[data-pt-finder]');
   if (finder) {
     const grade = finder.querySelector('select');
@@ -124,7 +133,7 @@
       if (rec.note) result.append(el('p', {}, rec.note));
       const actions = el('div', { class: 'pt-result-actions' });
       if (rec.bolsa) {
-        actions.append(el('a', { class: 'button button-primary', href: ROUTES.prova }, 'Faça o seu agendamento!'));
+        actions.append(agendaLink());
         actions.append(el('a', { class: 'pt-quiet', href: rec.route }, rec.routeLabel));
       } else if (rec.external) {
         const link = el('a', { class: 'button button-primary', href: rec.route, target: '_blank', rel: 'noopener noreferrer' }, rec.routeLabel);
@@ -255,13 +264,11 @@
   (function dock() {
     if (document.querySelector('.pt-dock')) return;
     const here = location.pathname;
-    const onBolsas = /prova-de-bolsas\//.test(here);
     const onColegio = /\/colegio\//.test(here);
     const vaga = onColegio ? '#contato' : new URL('index.html#unidades', SITE).href;
-    const agenda = onBolsas ? '#jornadas' : new URL('prova-de-bolsas/index.html', SITE).href;
     const bar = el('nav', { class: 'pt-dock', 'aria-label': 'Ações rápidas' });
     bar.append(el('a', { class: 'button button-outline', href: vaga }, 'Quero a minha vaga!'));
-    bar.append(el('a', { class: 'button button-primary', href: agenda }, 'Faça o seu agendamento!'));
+    bar.append(agendaLink());
     bar.inert = true;
     bar.setAttribute('aria-hidden', 'true');
     document.body.append(bar);

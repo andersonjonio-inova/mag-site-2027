@@ -795,3 +795,26 @@
   .pt-band-toggle[aria-pressed="true"]::before { width: 0; height: 0; margin-left: 4px; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent currentColor; }
   .pt-band-toggle:focus-visible { outline: 3px solid var(--blue-night); outline-offset: 2px; }
 }
+
+/* 32. Colégio MAG como base da trilha (pedido do responsável em 07/12/2026). O Colégio vai da Educação
+   Infantil ao 9º ano: sai dos degraus e vira a faixa azul sob a escada inteira (Home e página do
+   Colégio). No celular, é o primeiro cartão, e o trilho da escada sai de baixo dele. As escadas com
+   base recebem --pt-last e --pt-cols no próprio elemento (um degrau a menos). */
+.mag-2027 .pt-step--base { padding: 24px 26px; border-radius: var(--radius-card); background: var(--blue-deep); box-shadow: 0 18px 40px rgba(4, 29, 70, 0.18); }
+.mag-2027 .pt-step--base .pt-step-when { margin-bottom: 6px; color: var(--yellow); font-size: 15px; }
+.mag-2027 .pt-step--base h3:not(#pt-v2) { margin: 0 0 10px; color: var(--white); font: 700 clamp(30px, 2.8vw, 42px)/1 var(--font-display); }
+.mag-2027 .pt-step--base p:not(.pt-step-when) { max-width: 60ch; margin: 0; color: #dce8f6; font-size: 16px; line-height: 1.6; }
+.mag-2027 .pt-step--base .pt-step-link { margin-top: 8px; color: var(--white); }
+.mag-2027 .pt-step--base .pt-step-link:hover { color: var(--yellow); }
+.mag-2027 .pt-step--base.is-match::before { inset: -7px; border: 3px solid var(--yellow); border-radius: 24px; background: none; }
+.mag-2027 .pt-step--base.is-match h3:not(#pt-v2) { color: var(--yellow); }
+@media (min-width: 861px) {
+  .mag-2027 .pt-step--base { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: minmax(220px, auto) minmax(0, 1fr) auto; grid-template-areas: "when text link" "title text link"; align-items: center; column-gap: 40px; margin-top: 44px; padding: 26px 34px; }
+  .mag-2027 .pt-step--base .pt-step-when { grid-area: when; align-self: end; }
+  .mag-2027 .pt-step--base h3:not(#pt-v2) { grid-area: title; align-self: start; margin: 0; }
+  .mag-2027 .pt-step--base p:not(.pt-step-when) { grid-area: text; }
+  .mag-2027 .pt-step--base .pt-step-link { grid-area: link; margin: 0; }
+}
+@media (max-width: 860px) {
+  .mag-2027 .pt-step--base { z-index: 1; margin-left: -28px; padding: 22px 22px 18px; }
+}
