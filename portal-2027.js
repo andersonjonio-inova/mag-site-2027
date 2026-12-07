@@ -305,8 +305,9 @@
   }
 
   // Faixa da Prova de Bolsas no celular (até 860 px): uma frase por vez, trocando a cada 3,2 s enquanto
-  // a faixa está na tela e a aba está aberta. O botão pausa e retoma (critério 2.2.2 do WCAG); o foco num
-  // link mostra a frase dele e segura a troca. Com "reduzir movimento", as frases ficam empilhadas.
+  // a faixa está na tela e a aba está aberta. O botão pausa e retoma (critério 2.2.2 do WCAG); desde 07/12/2026
+  // ele fica fora da tela (portal-v2.css, seção 31) e aparece só com o foco do teclado. O foco num link
+  // mostra a frase dele e segura a troca. Com "reduzir movimento", as frases ficam empilhadas.
   document.querySelectorAll('.pt-band [data-pt-band]').forEach(list => {
     const band = list.parentElement;
     const items = [...list.children];

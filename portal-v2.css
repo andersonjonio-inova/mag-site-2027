@@ -782,15 +782,19 @@
 /* 31. Faixa da Prova de Bolsas no celular (até 860 px), pedido do responsável em 06/12/2026: uma
    frase por vez, em carrossel. As frases ocupam a mesma célula da grade (a faixa fica com a altura da
    maior) e a ativa aparece subindo. O portal-2027.js liga a classe .is-carousel só sem "reduzir
-   movimento"; sem ela, as frases continuam empilhadas (seção 10). Botão de pausa: critério 2.2.2. */
+   movimento"; sem ela, as frases continuam empilhadas (seção 10). Botão de pausa (critério 2.2.2): desde
+   07/12/2026, a pedido do responsável, ele não aparece na tela; continua no leitor de tela e surge com o
+   foco do teclado. No celular, o sublinhado do link fica fino (1 px), também a pedido do responsável. */
 .pt-band-toggle { display: none; }
 @media (max-width: 860px) {
-  .pt-band.is-carousel { position: relative; padding: 14px 60px 14px 20px; }
+  .pt-band a, .pt-band a:hover { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .pt-band.is-carousel { position: relative; padding: 14px 20px; }
   .pt-band.is-carousel ul { display: grid; justify-items: center; padding: 0; text-align: center; }
   .pt-band.is-carousel li { grid-area: 1 / 1; justify-content: center; opacity: 0; pointer-events: none; transform: translateY(14px); transition: opacity 0.45s ease, transform 0.45s ease; }
   .pt-band.is-carousel li::before { content: none; }
   .pt-band.is-carousel li.is-active { opacity: 1; pointer-events: auto; transform: none; }
-  .pt-band.is-carousel .pt-band-toggle { position: absolute; top: 50%; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; margin-top: -20px; padding: 0; border: 2px solid var(--blue-night); border-radius: 50%; background: transparent; color: var(--blue-night); cursor: pointer; }
+  .pt-band.is-carousel .pt-band-toggle { position: absolute; top: 50%; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; margin-top: -20px; padding: 0; border: 2px solid var(--blue-night); border-radius: 50%; background: var(--yellow); color: var(--blue-night); cursor: pointer; clip-path: inset(50%); }
+  .pt-band.is-carousel .pt-band-toggle:focus-visible { clip-path: none; }
   .pt-band-toggle::before { content: ""; box-sizing: border-box; width: 11px; height: 13px; border-inline: 4px solid currentColor; }
   .pt-band-toggle[aria-pressed="true"]::before { width: 0; height: 0; margin-left: 4px; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent currentColor; }
   .pt-band-toggle:focus-visible { outline: 3px solid var(--blue-night); outline-offset: 2px; }
