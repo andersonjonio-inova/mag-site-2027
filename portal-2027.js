@@ -36,14 +36,16 @@
     return `https://wa.me/${WHATSAPP[unit]}?text=${encodeURIComponent(text)}`;
   }
 
-  // Cada resposta usa apenas textos publicados pelo MAG (ver docs/NARRATIVA.md).
-  function recommend(grade, goal) {
+  // Cada resposta usa apenas textos publicados pelo MAG (ver docs/NARRATIVA.md). Desde 07/12/2026 o
+  // seletor pergunta só a série (pedido do responsável): quando a série tem mais de um caminho, a
+  // resposta mostra o principal e uma segunda opção (alt).
+  function recommend(grade) {
     const turbo = (n, route, text) => ({ title: `${n}º Turbo`, program: `o ${n}º Turbo`, text, route, routeLabel: `Conhecer o ${n}º Turbo`, units: ['an', 'ac'], bolsa: true, badge: `turbo-${n}` });
     switch (grade) {
       case 'infantil':
         return { title: 'Colégio MAG', program: 'a Educação Infantil do Colégio MAG', text: 'A base começa cedo, com Educação Infantil em período integral, das 7h às 19h, no Colégio MAG em Águas Claras.', route: ROUTES.colegio, routeLabel: 'Conhecer o Colégio', units: ['ac'], bolsa: false, note: 'Os Turbos começam no 3º ano.' };
       case '1-2':
-        return { title: 'Colégio MAG', program: 'o Ensino Fundamental do Colégio MAG', text: 'No 1º e 2º ano, professores específicos de inglês, socioemocional, educação física, raciocínio lógico, educação financeira e eletivas. Período integral, das 7h às 19h.', route: ROUTES.colegio, routeLabel: 'Conhecer o Colégio', units: ['ac'], bolsa: false, note: goal === 'militar' ? 'A próxima etapa é o 3º Turbo, que começa a base para o 6º ano do colégio militar.' : '' };
+        return { title: 'Colégio MAG', program: 'o Ensino Fundamental do Colégio MAG', text: 'No 1º e 2º ano, professores específicos de inglês, socioemocional, educação física, raciocínio lógico, educação financeira e eletivas. Período integral, das 7h às 19h.', route: ROUTES.colegio, routeLabel: 'Conhecer o Colégio', units: ['ac'], bolsa: false, note: 'A próxima etapa é o 3º Turbo, que começa a base para o 6º ano do colégio militar.' };
       case '3':
         return Object.assign(turbo(3, ROUTES.t3, 'Hora de turbinar a base em Matemática, Língua Portuguesa e Produção Textual. É a primeira etapa da preparação para o 6º ano do colégio militar.'), { note: 'Na Prova de Bolsas, a 1ª parcela do 3º Turbo é integral e o desconto começa na 2ª.' });
       case '4':
@@ -55,14 +57,17 @@
           alt: { stage: 'Outra opção para o 5º ano', title: 'Turma Fênix', badge: 'fenix', text: 'Preparação que intensifica Matemática, Língua Portuguesa e Produção Textual para o ingresso no 6º ano dos colégios militares e bolsas em colégios particulares.', route: ROUTES.fenix, routeLabel: 'Conhecer a Turma Fênix' }
         });
       case '6-8':
-        return { title: 'Turmas de Aceleração', program: 'as Turmas de Aceleração', badge: 'aceleracao', text: 'Uma turbinada em Português e Matemática, com acompanhamento individualizado.', route: ROUTES.aceleracao, routeLabel: 'Conhecer a Aceleração', units: ['an', 'ac'], bolsa: false, note: goal === 'militar' ? 'Para o colégio militar, o próximo ingresso é na 1ª série do Ensino Médio, com o 9º Turbo.' : 'A Prova de Bolsas 2027 vale para 3º, 4º, 5º e 9º Turbo.' };
+        return { title: 'Turmas de Aceleração', program: 'as Turmas de Aceleração', badge: 'aceleracao', text: 'Uma turbinada em Português e Matemática, com acompanhamento individualizado.', route: ROUTES.aceleracao, routeLabel: 'Conhecer a Aceleração', units: ['an', 'ac'], bolsa: false, note: 'Para o colégio militar, o próximo ingresso é na 1ª série do Ensino Médio, com o 9º Turbo.' };
       case '9':
-        if (goal === 'militar') return turbo(9, ROUTES.t9, 'Preparação para quem considera concorrer a vagas na 1ª série do Ensino Médio de colégios militares.');
-        return { title: 'Acompanhamento escolar', program: 'o acompanhamento escolar', text: goal === 'pas' ? 'Fortalecer as disciplinas no 9º ano. O MAG PAS começa na 1ª série do Ensino Médio.' : 'Aulas particulares e acompanhamento em Português, Matemática, Inglês, Biologia, Química e Física.', route: ROUTES.apoio, routeLabel: 'Conhecer o acompanhamento', units: ['an', 'ac'], bolsa: false, note: 'Para o colégio militar, o caminho é o 9º Turbo.' };
+        return Object.assign(turbo(9, ROUTES.t9, 'Preparação para quem considera concorrer a vagas na 1ª série do Ensino Médio de colégios militares.'), {
+          note: 'A Prova de Bolsas vale para o 9º Turbo.',
+          alt: { stage: 'Para reforçar as disciplinas', title: 'Acompanhamento escolar', text: 'Aulas particulares e acompanhamento em Português, Matemática, Inglês, Biologia, Química e Física.', route: ROUTES.apoio, routeLabel: 'Conhecer o acompanhamento' }
+        });
       case 'medio':
-        if (goal === 'militar') return { title: 'Curso Seleção', program: 'o Curso Seleção', text: 'Para escolas e academias militares, como a Escola Preparatória de Cadetes do Ar, o Colégio Naval, a Escola Preparatória de Cadetes do Exército, a Academia da Força Aérea, a Escola Naval e a Escola de Formação de Oficiais da Marinha Mercante, o Curso Seleção tem programas próprios, em outra marca e outro site.', route: ROUTES.selecao, routeLabel: 'Conhecer o Curso Seleção', otherBrand: true, units: [], bolsa: false };
-        if (goal === 'pas') return { title: 'MAG PAS 1, 2 e 3', program: 'o MAG PAS', text: 'Aprofundamento dos conteúdos de cada série para as etapas do PAS/UnB.', route: ROUTES.pas, routeLabel: 'Conhecer o MAG PAS', units: ['an', 'ac'], bolsa: false };
-        return { title: 'Acompanhamento escolar', program: 'o acompanhamento escolar', text: 'Aulas particulares e acompanhamento em Português, Matemática, Inglês, Biologia, Química e Física.', route: ROUTES.apoio, routeLabel: 'Conhecer o acompanhamento', units: ['an', 'ac'], bolsa: false };
+        return {
+          title: 'MAG PAS 1, 2 e 3', program: 'o MAG PAS', text: 'Aprofundamento dos conteúdos de cada série para as etapas do PAS/UnB.', route: ROUTES.pas, routeLabel: 'Conhecer o MAG PAS', units: ['an', 'ac'], bolsa: false,
+          alt: { stage: 'Para escolas e academias militares', title: 'Curso Seleção', text: 'Para a Escola Preparatória de Cadetes do Ar, o Colégio Naval, a Escola Preparatória de Cadetes do Exército e outras, o Curso Seleção tem programas próprios, em outra marca e outro site.', route: ROUTES.selecao, routeLabel: 'Conhecer o Curso Seleção' }
+        };
       default:
         return null;
     }
@@ -80,7 +85,6 @@
   }
 
   const GRADE_LABEL = { infantil: 'Educação Infantil', '1-2': '1º ou 2º ano', '3': '3º ano', '4': '4º ano', '5': '5º ano', '6-8': '6º ao 8º ano', '9': '9º ano', medio: 'Ensino Médio' };
-  const GOAL_LABEL = { militar: 'Colégio militar', base: 'Base e reforço', pas: 'PAS/UnB' };
 
   function el(tag, attrs = {}, text) {
     const node = document.createElement(tag);
@@ -111,13 +115,12 @@
       finder.classList.add('has-card');
     }
     function render(animate) {
-      const goal = finder.querySelector('input[name="objetivo"]:checked')?.value || 'militar';
-      const rec = recommend(grade.value, goal);
+      const rec = recommend(grade.value);
       const flip = animate && card && canFlip() && result.children.length > 0;
       const state = flip ? window.Flip.getState([card, ...result.querySelectorAll('[data-flip-id]')]) : null;
       result.replaceChildren();
       if (!rec) return;
-      result.append(el('p', { class: 'pt-result-stage', 'data-flip-id': 'stage' }, `Em 2027: ${GRADE_LABEL[grade.value]} · ${GOAL_LABEL[goal]}`));
+      result.append(el('p', { class: 'pt-result-stage', 'data-flip-id': 'stage' }, `Em 2027: ${GRADE_LABEL[grade.value]}`));
       if (rec.badge) {
         const img = el('img', { class: 'pt-result-badge', 'data-flip-id': 'badge', src: base + 'assets/trilha/' + rec.badge + '.svg', alt: '', width: '420', height: '170', decoding: 'async' });
         result.append(img);
@@ -148,11 +151,12 @@
         actions.append(link);
       }
       result.append(actions);
-      // Outra turma para a mesma série (5º ano: Turma Fênix), com selo, texto e link próprios.
+      // Outra opção para a mesma série (5º ano: Turma Fênix; 9º ano: acompanhamento escolar; Ensino Médio:
+      // Curso Seleção), com texto e link próprios e o selo da turma quando ela tem um.
       if (rec.alt) {
         const alt = el('div', { class: 'pt-result-alt' });
         alt.append(el('p', { class: 'pt-result-stage' }, rec.alt.stage));
-        alt.append(el('img', { class: 'pt-result-badge', src: base + 'assets/trilha/' + rec.alt.badge + '.svg', alt: '', width: '420', height: '170', decoding: 'async' }));
+        if (rec.alt.badge) alt.append(el('img', { class: 'pt-result-badge', src: base + 'assets/trilha/' + rec.alt.badge + '.svg', alt: '', width: '420', height: '170', decoding: 'async' }));
         alt.append(el('h4', {}, rec.alt.title));
         alt.append(el('p', {}, rec.alt.text));
         alt.append(el('a', { class: 'pt-quiet', href: rec.alt.route }, rec.alt.routeLabel));
@@ -174,26 +178,6 @@
       }
     }
     grade.addEventListener('change', () => render(true));
-    // Com Flip, um destaque amarelo desliza de uma opção para a outra.
-    const chips = finder.querySelector('.pt-chips');
-    let glow = null;
-    if (chips && canFlip()) {
-      glow = el('span', { class: 'pt-chip-glow', 'aria-hidden': 'true' });
-      finder.querySelector('input[name="objetivo"]:checked')?.parentElement.prepend(glow);
-      chips.classList.add('has-glow');
-    }
-    finder.querySelectorAll('input[name="objetivo"]').forEach(input => input.addEventListener('change', () => {
-      render(true);
-      if (glow && !reduced()) {
-        const state = window.Flip.getState(glow);
-        input.parentElement.prepend(glow);
-        window.Flip.from(state, { duration: .38, ease: 'power3.inOut', scale: true });
-      } else if (glow) {
-        input.parentElement.prepend(glow);
-      } else if (window.gsap && !reduced()) {
-        window.gsap.fromTo(input.nextElementSibling, { scale: .94 }, { scale: 1, duration: .22, ease: 'power3.out', clearProps: 'transform' });
-      }
-    }));
     finder.addEventListener('submit', event => event.preventDefault());
     finder.hidden = false;
     render(false);

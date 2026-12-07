@@ -361,11 +361,6 @@
 @media (max-width: 860px) { .mag-2027 .pt-step.is-match::before { inset: -10px -10px -4px -12px; } }
 /* Selo da turma na resposta do seletor */
 .pt-result-badge { display: block; width: 168px; height: auto; margin: 0 0 10px -6px; }
-/* Destaque deslizante dos objetivos (Flip) */
-/* .pt-chip > .pt-chip-glow vence .pt-chip span (portal-2027.css), que daria padding, borda e lugar no fluxo ao destaque */
-.pt-chip > .pt-chip-glow { position: absolute; inset: 0; z-index: 0; min-height: 0; padding: 0; border: 0; border-radius: 999px; background: var(--yellow); pointer-events: none; }
-.pt-chip span:not(.pt-chip-glow) { position: relative; z-index: 1; }
-.pt-chips.has-glow .pt-chip input:checked + span { background: transparent; border-color: var(--yellow); }
 /* Espaço para a barra fixa do celular não cobrir o rodapé */
 @media (max-width: 860px) { .pt-js body { padding-bottom: 76px; } }
 @media (max-width: 480px) { .pt-dock .button { white-space: normal; font-size: 13px; line-height: 1.2; padding-inline: 8px; text-align: center; } }

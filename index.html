@@ -96,7 +96,7 @@
           <div>
             <p class="eyebrow eyebrow-dark">Uma preparação para cada etapa</p>
             <h2 id="trilha-title">Qual é o <span class="pt-swoosh">Turbo</span><br>do seu filho em 2027?</h2>
-            <p class="pt-lead">Do Colégio MAG ao 9º ano, <strong>cada etapa turbina a seguinte</strong>. Conte a série e o objetivo da família: a gente mostra a turma, a unidade e se a Prova de Bolsas vale para ela.</p>
+            <p class="pt-lead">Do Colégio MAG ao 9º ano, <strong>cada etapa turbina a seguinte</strong>. Conte a série do seu filho em 2027: a gente mostra a turma, a unidade e se a Prova de Bolsas vale para ela.</p>
             <!-- Muro de conquistas (saiu do hero em 06/12/2026, a pedido do responsável, sem a
                  legenda): três colunas, duas artes em cada. Para trocar pelos recortes originais
                  que a escola enviar, substitua src, width, height e alt de cada imagem (proporção
@@ -124,10 +124,11 @@
             </figure>
           </div>
           <form class="pt-finder" data-pt-finder hidden aria-labelledby="finder-title">
-            <h3 id="finder-title">Encontre a turma em duas respostas</h3>
+            <!-- Só a série (pedido do responsável em 07/12/2026): no celular, escolher no seletor e já ver a turma
+                 é mais direto. Os botões "Objetivo da família" saíram; 9º ano e Ensino Médio mostram uma segunda opção. -->
+            <h3 id="finder-title">Encontre a turma do seu filho</h3>
             <label for="finder-grade">Em 2027, seu filho vai cursar</label>
             <select id="finder-grade" name="serie"><option value="infantil">Educação Infantil</option><option value="1-2">1º ou 2º ano</option><option value="3">3º ano</option><option value="4">4º ano</option><option value="5" selected>5º ano</option><option value="6-8">6º, 7º ou 8º ano</option><option value="9">9º ano</option><option value="medio">Ensino Médio</option></select>
-            <fieldset><legend>Objetivo da família</legend><div class="pt-chips"><label class="pt-chip"><input type="radio" name="objetivo" value="militar" checked><span>Colégio militar</span></label><label class="pt-chip"><input type="radio" name="objetivo" value="base"><span>Base e reforço</span></label><label class="pt-chip"><input type="radio" name="objetivo" value="pas"><span>PAS/UnB</span></label></div></fieldset>
             <div class="pt-result" data-pt-result aria-live="polite"></div>
           </form>
         </div>
