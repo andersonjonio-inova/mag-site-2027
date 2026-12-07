@@ -21,10 +21,10 @@
     t9: base + 'cursos/9-turbo/index.html',
     fenix: base + 'cursos/turma-fenix/index.html',
     aceleracao: base + 'cursos/aceleracao/index.html',
-    pas: base + 'index.html#pas',
+    pas: base + 'aulas-e-pas/index.html#pas',
     apoio: base + 'cursos/apoio-escolar/index.html',
     prova: base + 'prova-de-bolsas/index.html',
-    selecao: 'https://cursoselecao.com.br/#contato'
+    selecao: base + 'curso-selecao/index.html'
   };
   const WHATSAPP = { an: '556133261922', ac: '556133833093' };
   const UNIT_NAME = { an: 'Asa Norte', ac: 'Águas Claras' };
@@ -36,7 +36,7 @@
 
   // Cada resposta usa apenas textos publicados pelo MAG (ver docs/NARRATIVA.md).
   function recommend(grade, goal) {
-    const turbo = (n, route, text) => ({ title: `${n}º Turbo`, program: `o ${n}º Turbo`, text, route, routeLabel: `Conhecer o ${n}º Turbo`, units: ['an', 'ac'], bolsa: true });
+    const turbo = (n, route, text) => ({ title: `${n}º Turbo`, program: `o ${n}º Turbo`, text, route, routeLabel: `Conhecer o ${n}º Turbo`, units: ['an', 'ac'], bolsa: true, badge: `turbo-${n}` });
     switch (grade) {
       case 'infantil':
         return { title: 'Colégio MAG', program: 'a Educação Infantil do Colégio MAG', text: 'A base começa cedo, com Educação Infantil em período integral, das 7h às 19h, no Colégio MAG em Águas Claras.', route: ROUTES.colegio, routeLabel: 'Conhecer o Colégio', units: ['ac'], bolsa: false, note: 'Os Turbos começam no 3º ano.' };
@@ -47,14 +47,18 @@
       case '4':
         return Object.assign(turbo(4, ROUTES.t4, 'Uma acelerada em Matemática e Português para chegar forte ao 5º Turbo.'), { note: 'Na Prova de Bolsas, a 1ª parcela do 4º Turbo é integral e o desconto começa na 2ª.' });
       case '5':
-        return Object.assign(turbo(5, ROUTES.t5, 'O ano de intensificar: preparação para o ingresso no 6º ano do Colégio Militar de Brasília, do Colégio Militar Tiradentes e do Colégio Militar Dom Pedro II.'), { note: 'A Turma Fênix é outra opção para o 5º ano. A Prova de Bolsas vale para o 5º Turbo.', extra: { href: ROUTES.fenix, label: 'Conhecer a Turma Fênix' } });
+        return Object.assign(turbo(5, ROUTES.t5, 'O ano de intensificar: preparação para o ingresso no 6º ano do Colégio Militar de Brasília, do Colégio Militar Tiradentes e do Colégio Militar Dom Pedro II.'), {
+          note: 'A Prova de Bolsas vale para o 5º Turbo.',
+          // Outra opção para o 5º ano, com o texto do cartão da Turma Fênix na Home (#fenix).
+          alt: { stage: 'Outra opção para o 5º ano', title: 'Turma Fênix', badge: 'fenix', text: 'Preparação que intensifica Matemática, Língua Portuguesa e Produção Textual para o ingresso no 6º ano dos colégios militares e bolsas em colégios particulares.', route: ROUTES.fenix, routeLabel: 'Conhecer a Turma Fênix' }
+        });
       case '6-8':
-        return { title: 'Turmas de Aceleração', program: 'as Turmas de Aceleração', text: 'Uma turbinada em Português e Matemática, com acompanhamento individualizado.', route: ROUTES.aceleracao, routeLabel: 'Conhecer a Aceleração', units: ['an', 'ac'], bolsa: false, note: goal === 'militar' ? 'Para o colégio militar, o próximo ingresso é na 1ª série do Ensino Médio, com o 9º Turbo.' : 'A Prova de Bolsas 2027 vale para 3º, 4º, 5º e 9º Turbo.' };
+        return { title: 'Turmas de Aceleração', program: 'as Turmas de Aceleração', badge: 'aceleracao', text: 'Uma turbinada em Português e Matemática, com acompanhamento individualizado.', route: ROUTES.aceleracao, routeLabel: 'Conhecer a Aceleração', units: ['an', 'ac'], bolsa: false, note: goal === 'militar' ? 'Para o colégio militar, o próximo ingresso é na 1ª série do Ensino Médio, com o 9º Turbo.' : 'A Prova de Bolsas 2027 vale para 3º, 4º, 5º e 9º Turbo.' };
       case '9':
         if (goal === 'militar') return turbo(9, ROUTES.t9, 'Preparação para quem considera concorrer a vagas na 1ª série do Ensino Médio de colégios militares.');
         return { title: 'Acompanhamento escolar', program: 'o acompanhamento escolar', text: goal === 'pas' ? 'Fortalecer as disciplinas no 9º ano. O MAG PAS começa na 1ª série do Ensino Médio.' : 'Aulas particulares e acompanhamento em Português, Matemática, Inglês, Biologia, Química e Física.', route: ROUTES.apoio, routeLabel: 'Conhecer o acompanhamento', units: ['an', 'ac'], bolsa: false, note: 'Para o colégio militar, o caminho é o 9º Turbo.' };
       case 'medio':
-        if (goal === 'militar') return { title: 'Curso Seleção', program: 'o Curso Seleção', text: 'Para escolas e academias militares, como a Escola Preparatória de Cadetes do Ar, o Colégio Naval, a Escola Preparatória de Cadetes do Exército, a Academia da Força Aérea, a Escola Naval e a Escola de Formação de Oficiais da Marinha Mercante, o Curso Seleção tem programas próprios, em outra marca e outro site.', route: ROUTES.selecao, routeLabel: 'Ir para o Curso Seleção', external: true, units: [], bolsa: false };
+        if (goal === 'militar') return { title: 'Curso Seleção', program: 'o Curso Seleção', text: 'Para escolas e academias militares, como a Escola Preparatória de Cadetes do Ar, o Colégio Naval, a Escola Preparatória de Cadetes do Exército, a Academia da Força Aérea, a Escola Naval e a Escola de Formação de Oficiais da Marinha Mercante, o Curso Seleção tem programas próprios, em outra marca e outro site.', route: ROUTES.selecao, routeLabel: 'Conhecer o Curso Seleção', otherBrand: true, units: [], bolsa: false };
         if (goal === 'pas') return { title: 'MAG PAS 1, 2 e 3', program: 'o MAG PAS', text: 'Aprofundamento dos conteúdos de cada série para as etapas do PAS/UnB.', route: ROUTES.pas, routeLabel: 'Conhecer o MAG PAS', units: ['an', 'ac'], bolsa: false };
         return { title: 'Acompanhamento escolar', program: 'o acompanhamento escolar', text: 'Aulas particulares e acompanhamento em Português, Matemática, Inglês, Biologia, Química e Física.', route: ROUTES.apoio, routeLabel: 'Conhecer o acompanhamento', units: ['an', 'ac'], bolsa: false };
       default:
@@ -62,8 +66,7 @@
     }
   }
 
-  // Selo da turma (as chamas do Método Turbo) e parada correspondente na Rota Turbo da Home.
-  const BADGE = { '3': 'turbo-3', '4': 'turbo-4', '5': 'turbo-5', '6-8': 'aceleracao', '9': 'turbo-9' };
+  // Parada correspondente na Rota Turbo da Home (o selo da turma vem de cada recomendação).
   const ROUTE_STOP = { infantil: 0, '1-2': 0, '3': 1, '4': 1, '5': 2, '6-8': 4, '9': 4 };
   function markRoute(gradeValue) {
     const stair = document.querySelector('#trilha [data-pt-stair]');
@@ -106,9 +109,8 @@
       result.replaceChildren();
       if (!rec) return;
       result.append(el('p', { class: 'pt-result-stage', 'data-flip-id': 'stage' }, `Em 2027: ${GRADE_LABEL[grade.value]} · ${GOAL_LABEL[goal]}`));
-      const badge = BADGE[grade.value];
-      if (badge) {
-        const img = el('img', { class: 'pt-result-badge', 'data-flip-id': 'badge', src: base + 'assets/trilha/' + badge + '.svg', alt: '', width: '420', height: '170', decoding: 'async' });
+      if (rec.badge) {
+        const img = el('img', { class: 'pt-result-badge', 'data-flip-id': 'badge', src: base + 'assets/trilha/' + rec.badge + '.svg', alt: '', width: '420', height: '170', decoding: 'async' });
         result.append(img);
       }
       result.append(el('h4', {}, rec.title));
@@ -116,7 +118,7 @@
       const tags = el('ul', { class: 'pt-result-tags', 'aria-label': 'Onde e como' });
       if (rec.units.length === 2) tags.append(el('li', {}, 'Asa Norte e Águas Claras'));
       if (rec.units.length === 1) tags.append(el('li', {}, UNIT_NAME[rec.units[0]]));
-      if (rec.external) tags.append(el('li', {}, 'Outra marca, outro site'));
+      if (rec.external || rec.otherBrand) tags.append(el('li', {}, 'Outra marca, outro site'));
       if (rec.bolsa) tags.append(el('li', { class: 'is-bolsa' }, 'Prova de Bolsas: até 50%'));
       result.append(tags);
       if (rec.note) result.append(el('p', {}, rec.note));
@@ -131,13 +133,22 @@
       } else {
         actions.append(el('a', { class: 'button button-primary', href: rec.route }, rec.routeLabel));
       }
-      if (rec.extra) actions.append(el('a', { class: 'pt-quiet', href: rec.extra.href }, rec.extra.label));
       for (const unit of rec.units) {
         const link = el('a', { class: 'pt-quiet', href: whatsapp(unit, rec.program), target: '_blank', rel: 'noopener noreferrer' }, `WhatsApp ${UNIT_NAME[unit]}`);
         link.append(el('span', { class: 'sr-only' }, ' (nova aba)'));
         actions.append(link);
       }
       result.append(actions);
+      // Outra turma para a mesma série (5º ano: Turma Fênix), com selo, texto e link próprios.
+      if (rec.alt) {
+        const alt = el('div', { class: 'pt-result-alt' });
+        alt.append(el('p', { class: 'pt-result-stage' }, rec.alt.stage));
+        alt.append(el('img', { class: 'pt-result-badge', src: base + 'assets/trilha/' + rec.alt.badge + '.svg', alt: '', width: '420', height: '170', decoding: 'async' }));
+        alt.append(el('h4', {}, rec.alt.title));
+        alt.append(el('p', {}, rec.alt.text));
+        alt.append(el('a', { class: 'pt-quiet', href: rec.alt.route }, rec.alt.routeLabel));
+        result.append(alt);
+      }
       markRoute(grade.value);
       if (state) {
         const small = window.matchMedia('(max-width: 767px)').matches;
@@ -273,6 +284,63 @@
     closing.forEach(item => endWatch.observe(item));
   })();
 
+  // Um som de cada vez na Home: o vídeo do hero e a videoteca (#historias) não tocam juntos.
+  // 'play' não borbulha, por isso a escuta fica na captura. O YouTube da videoteca não avisa
+  // quando toca, então o clique na videoteca pausa o vídeo do hero.
+  document.addEventListener('play', event => {
+    if (!(event.target instanceof HTMLMediaElement)) return;
+    document.querySelectorAll('video, audio').forEach(other => { if (other !== event.target && !other.paused) other.pause(); });
+  }, true);
+  const heroVideo = document.querySelector('.pt-hh-video video');
+  if (heroVideo) {
+    document.querySelectorAll('[data-mag-play], [data-mag-video]').forEach(button => button.addEventListener('click', () => heroVideo.pause()));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) heroVideo.pause(); });
+  }
+
+  // Faixa da Prova de Bolsas no celular (até 860 px): uma frase por vez, trocando a cada 3,2 s enquanto
+  // a faixa está na tela e a aba está aberta. O botão pausa e retoma (critério 2.2.2 do WCAG); o foco num
+  // link mostra a frase dele e segura a troca. Com "reduzir movimento", as frases ficam empilhadas.
+  document.querySelectorAll('.pt-band [data-pt-band]').forEach(list => {
+    const band = list.parentElement;
+    const items = [...list.children];
+    if (items.length < 2) return;
+    const query = window.matchMedia('(max-width: 860px) and (prefers-reduced-motion: no-preference)');
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'pt-band-toggle';
+    let index = 0, timer = 0, paused = false, visible = false, focused = false;
+    const show = next => {
+      index = (next + items.length) % items.length;
+      items.forEach((item, i) => item.classList.toggle('is-active', i === index));
+    };
+    const label = () => {
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('aria-label', paused ? 'Retomar as frases da faixa' : 'Pausar as frases da faixa');
+    };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    const start = () => {
+      stop();
+      if (band.classList.contains('is-carousel') && !paused && !focused && visible && !document.hidden) timer = setInterval(() => show(index + 1), 3200);
+    };
+    const setup = () => {
+      const on = query.matches;
+      band.classList.toggle('is-carousel', on);
+      if (on) { if (!toggle.isConnected) band.append(toggle); show(index); label(); start(); }
+      else { stop(); toggle.remove(); items.forEach(item => item.classList.remove('is-active')); }
+    };
+    toggle.addEventListener('click', () => { paused = !paused; label(); start(); });
+    list.addEventListener('focusin', event => {
+      const item = event.target.closest('li');
+      if (!item || !band.classList.contains('is-carousel')) return;
+      focused = true; show(items.indexOf(item)); stop();
+    });
+    list.addEventListener('focusout', () => { focused = false; start(); });
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); }).observe(band);
+    document.addEventListener('visibilitychange', start);
+    query.addEventListener('change', setup);
+    setup();
+  });
+
   const { gsap, ScrollTrigger } = window;
   if (!gsap || !ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
@@ -313,12 +381,23 @@
       });
     }
 
-    // Faixa de conquistas: anda para o lado com a rolagem, nunca sozinha.
+    // Faixa da Prova de Bolsas: anda para o lado com a rolagem, nunca sozinha. Com poucas
+    // frases, as cópias se repetem até a faixa cobrir a tela inteira no fim do deslocamento
+    // (30% da largura). Os links das cópias saem da ordem do Tab.
     document.querySelectorAll('[data-pt-band]').forEach(list => {
       if (!context.conditions.desktop) return;
       const originals = [...list.children];
-      const clones = originals.map(item => { const copy = item.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); return copy; });
-      list.append(...clones);
+      const clones = [];
+      for (let round = 0; round < 4 && (round === 0 || list.scrollWidth * 0.7 < list.parentElement.clientWidth + 40); round++) {
+        const copies = originals.map(item => {
+          const copy = item.cloneNode(true);
+          copy.setAttribute('aria-hidden', 'true');
+          copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
+          return copy;
+        });
+        list.append(...copies);
+        clones.push(...copies);
+      }
       gsap.fromTo(list, { xPercent: 0 }, { xPercent: -30, ease: 'none', scrollTrigger: { trigger: list.parentElement, start: 'top bottom', end: 'bottom top', scrub: .6 } });
       cleanups.push(() => clones.forEach(copy => copy.remove()));
     });
@@ -419,7 +498,9 @@
       const items = list.querySelectorAll('li');
       if (list.getBoundingClientRect().top < window.innerHeight) return;
       const sequence = gsap.timeline({ scrollTrigger: { trigger: list, start: 'top 80%', once: true } });
-      if (fill && context.conditions.desktop) sequence.from(fill, { scaleX: 0, duration: 1.1, ease: 'power1.inOut' }, 0);
+      // Na Home a linha do tempo é vertical (ao lado de Missão, Visão e Valores): o preenchimento desce.
+      const vertical = list.classList.contains('pt-timeline-wrap--vertical');
+      if (fill && (vertical || context.conditions.desktop)) sequence.from(fill, { [vertical ? 'scaleY' : 'scaleX']: 0, duration: 1.1, ease: 'power1.inOut' }, 0);
       sequence.from(items, { y: 12, opacity: 0, duration: .4, stagger: .18, ease: 'power2.out', clearProps: 'transform,opacity' }, .05);
     });
 
@@ -427,13 +508,12 @@
   });
 
   // Hero da Home. Estático (HTML e CSS) é a versão completa: slogan, linha da média,
-  // 136 e o muro parado. Com movimento: entrada em menos de 1,5 s e o muro subindo em
-  // loop, com botão para pausar. Abaixo de 768 px, versão leve: sem riscos e muro mais lento.
+  // 136 e o vídeo do MAG. Com movimento: entrada em menos de 1,5 s. Abaixo de 768 px,
+  // versão leve, sem os riscos.
   const homeHero = document.querySelector('[data-pt-home-hero]');
   if (homeHero) {
-    // A entrada toca uma vez por visita: girar o celular ou mudar a janela só refaz o muro.
+    // A entrada toca uma vez por visita: girar o celular ou mudar a janela não a repete.
     let introPlayed = false;
-    const wallChoice = { paused: false };
     media.add({ motion: '(prefers-reduced-motion: no-preference)', small: '(max-width: 767px)' }, context => {
       if (!context.conditions.motion) return;
       const { small } = context.conditions;
@@ -444,7 +524,7 @@
       const rule = homeHero.querySelector('.pt-hh-rule');
       const ruleLabel = homeHero.querySelector('.pt-hh-rule-label');
       const count = homeHero.querySelector('[data-pt-hh-count]');
-      const copyParts = homeHero.querySelectorAll('.pt-hh-eyebrow, .pt-hh-lead, .pt-hh-count, .pt-hh-tagline, .pt-hh-actions');
+      const copyParts = homeHero.querySelectorAll('.pt-hh-eyebrow, .pt-hh-lead, .pt-hh-count, .pt-hh-tagline, .pt-hh-actions, .pt-hh-video');
 
       if (atTop) {
         const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -494,18 +574,26 @@
         }
         undo.push(() => intro.progress(1).kill());
       }
-
-      // Muro de conquistas: colunas sobem em loop contínuo, cada uma numa velocidade.
-      const wall = homeHero.querySelector('[data-pt-wall]');
-      if (wall) undo.push(runWall(wall, small, wallChoice));
       return () => undo.forEach(fn => fn());
+    });
+  }
+
+  // Muro de conquistas (Home, #trilha). Estático é a versão completa: as seis artes paradas.
+  // Com movimento, as colunas sobem em loop contínuo, cada uma numa velocidade, com botão
+  // para pausar; abaixo de 768 px o muro anda mais devagar.
+  const wall = document.querySelector('[data-pt-wall]');
+  if (wall) {
+    const wallChoice = { paused: false };
+    media.add({ motion: '(prefers-reduced-motion: no-preference)', small: '(max-width: 767px)' }, context => {
+      if (!context.conditions.motion) return;
+      return runWall(wall, context.conditions.small, wallChoice);
     });
   }
 
   // choice guarda a pausa pedida pela pessoa fora do contexto do matchMedia: girar o
   // celular refaz o muro, mas não o põe para andar de novo (WCAG 2.2.2).
   function runWall(wall, small, choice) {
-    const box = wall.querySelector('.pt-hh-cols');
+    const box = wall.querySelector('.pt-wall-cols');
     const cols = [...wall.querySelectorAll('[data-pt-wall-col]')];
     const toggle = wall.querySelector('[data-pt-wall-toggle]');
     if (!box || !cols.length) return () => {};
